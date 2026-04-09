@@ -1,5 +1,5 @@
-import { Audio } from 'expo-av';
-import { useEffect, useState } from 'react';
+import { Audio } from "expo-av";
+import { useEffect, useState } from "react";
 
 export function usarCapturaDeVoz() {
   const [nivelDeVolumen, establecerNivelDeVolumen] = useState(-160);
@@ -11,9 +11,9 @@ export function usarCapturaDeVoz() {
     async function iniciar() {
       try {
         const { status } = await Audio.requestPermissionsAsync();
-        establecerTienePermiso(status === 'granted');
-        
-        if (status === 'granted') {
+        establecerTienePermiso(status === "granted");
+
+        if (status === "granted") {
           await Audio.setAudioModeAsync({
             allowsRecordingIOS: true,
             playsInSilentModeIOS: true,
@@ -26,7 +26,7 @@ export function usarCapturaDeVoz() {
                 establecerNivelDeVolumen(estado.metering);
               }
             },
-            100
+            100,
           );
           grabacion = recording;
         }
